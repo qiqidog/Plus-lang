@@ -1,0 +1,140 @@
+{
+  "PLUS 主函数": {
+    "prefix": "main",
+    "body": ["main.plus {", "\t$0", "}"],
+    "description": "唯一的入口，必须放在文件最后"
+  },
+  "领头文件": {
+    "prefix": "get",
+    "body": ["get ${1|math,text,random,file,time,system|} |", "$0"],
+    "description": "导入头文件"
+  },
+  "全局变量": {
+    "prefix": "hold",
+    "body": ["hold ${1:名字} <- ${2:0} |", "$0"],
+    "description": "定义全局变量（只能写在 main.plus 之前）"
+  },
+  "临时变量": {
+    "prefix": "box",
+    "body": ["box ${1:名字} <- ${2:0} |", "$0"],
+    "description": "定义临时变量（写在块里面）"
+  },
+  "整数变量": {
+    "prefix": "boxint",
+    "body": ["box int ${1:名字} <- ${2:0} |", "$0"],
+    "description": "带类型的临时变量：只装整数"
+  },
+  "小数变量": {
+    "prefix": "boxfloat",
+    "body": ["box float ${1:名字} <- ${2:0} |", "$0"],
+    "description": "带类型的临时变量：只装小数"
+  },
+  "真假变量": {
+    "prefix": "boxbool",
+    "body": ["box bool ${1:名字} <- ${2:false} |", "$0"],
+    "description": "带类型的临时变量：只装 true / false"
+  },
+  "全局整数": {
+    "prefix": "holdint",
+    "body": ["hold int ${1:名字} <- ${2:0} |", "$0"],
+    "description": "带类型的全局变量：只装整数（只能写在 main.plus 之前）"
+  },
+  "定义函数": {
+    "prefix": "craft",
+    "body": ["craft ${1:函数名}(${2:参数}) {", "\t$0", "}"],
+    "description": "定义一个函数"
+  },
+  "可恢复函数": {
+    "prefix": "safe",
+    "body": ["safe craft ${1:函数名}(${2:参数}) {", "\t$0", "}"],
+    "description": "定义可恢复函数（调用后可整个撤销）"
+  },
+  "输出": {
+    "prefix": "output",
+    "body": ["output ${1://文字//} $2|", "$0"],
+    "description": "输出一行"
+  },
+  "输入": {
+    "prefix": "input",
+    "body": ["output //提示文字：// |", "input(${1:变量}) |", "$0"],
+    "description": "输出提示并读入一个值"
+  },
+  "判断": {
+    "prefix": "when",
+    "body": ["when (${1:条件}) {", "\t$0", "} other {", "\t", "}"],
+    "description": "条件判断"
+  },
+  "多档判断": {
+    "prefix": "whenwhen",
+    "body": [
+      "when (${1:条件1}) {",
+      "\t$0",
+      "} other when (${2:条件2}) {",
+      "\t",
+      "} other {",
+      "\t",
+      "}"
+    ],
+    "description": "多档条件判断"
+  },
+  "条件循环": {
+    "prefix": "loop",
+    "body": ["loop (${1:条件}) {", "\t$0", "}"],
+    "description": "只要条件成立就一直循环"
+  },
+  "固定次数循环": {
+    "prefix": "times",
+    "body": ["loop ${1:5} times {", "\t$0", "}"],
+    "description": "循环固定次数"
+  },
+  "遍历数组": {
+    "prefix": "loopin",
+    "body": ["loop ${1:元素} in ${2:数组} {", "\t$0", "}"],
+    "description": "遍历数组/字典/文字"
+  },
+  "数组": {
+    "prefix": "arr",
+    "body": ["<${1:1}, ${2:2}, ${3:3}> $0"],
+    "description": "数组字面量"
+  },
+  "字典": {
+    "prefix": "dict",
+    "body": ["<//${1:键}//: ${2:值}> $0"],
+    "description": "字典字面量"
+  },
+  "可恢复": {
+    "prefix": "recover",
+    "body": ["recover ${1:名字} |", "$0"],
+    "description": "退回一步"
+  },
+  "退回多步": {
+    "prefix": "recover3",
+    "body": ["recover ${1:名字} ${2:3} |", "$0"],
+    "description": "一次退回多步"
+  },
+  "退回全部": {
+    "prefix": "recoverall",
+    "body": ["recover all |", "$0"],
+    "description": "整个程序退回上一步"
+  },
+  "看还能退几步": {
+    "prefix": "trail",
+    "body": ["trail ${1:名字} |", "$0"],
+    "description": "查看还有几步可退"
+  },
+  "捕获错误": {
+    "prefix": "attempt",
+    "body": ["attempt {", "\t$0", "} rescue ${1:错误} {", "\toutput //出错了：// 错误 |", "}"],
+    "description": "捕获错误"
+  },
+  "主动报错": {
+    "prefix": "crash",
+    "body": ["crash //${1:出错了}// |", "$0"],
+    "description": "主动抛出错误"
+  },
+  "返回": {
+    "prefix": "give",
+    "body": ["give ${1:值} |", "$0"],
+    "description": "函数返回"
+  }
+}

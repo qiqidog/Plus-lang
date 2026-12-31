@@ -1,0 +1,60 @@
+~ 数组、字典、循环、判断、函数 综合测试
+get math |
+get text |
+
+hold 名字表 <- <//小明//, //小红//, //小刚//> |
+
+craft 平均分(分数表) {
+    box 总 <- 0 |
+    box i <- 0 |
+    loop (i < length(分数表)) {
+        总 <- 总 + 分数表[i] |
+        i <- i + 1 |
+    }
+    give 总 / length(分数表) |
+}
+
+craft 等级(分数) {
+    when (分数 >= 90) {
+        give //优秀// |
+    } other when (分数 >= 80) {
+        give //良好// |
+    } other when (分数 >= 60) {
+        give //及格// |
+    } other {
+        give //加油// |
+    }
+}
+
+main.plus {
+    box 分数 <- <95, 88, 72> |
+    output //名字：// 名字表 |
+    output //分数：// 分数 |
+
+    box i <- 0 |
+    loop (i < length(名字表)) {
+        output 名字表[i] // 的分数是 // 分数[i] //，等级 // 等级(分数[i]) |
+        i <- i + 1 |
+    }
+
+    output //平均分：// round(平均分(分数), 1) |
+
+    box 学生 <- <//小明//: 95, //小红//: 88> |
+    学生[//小刚//] <- 72 |
+    output //学生表：// 学生 |
+    output //一共有 // length(keys(学生)) // 个人// |
+
+    loop 名字 in 名字表 {
+        output //遍历到：// 名字 |
+    }
+
+    box 合计 <- 0 |
+    loop 分 in 分数 {
+        合计 <- 合计 + 分 |
+    }
+    output //合计：// 合计 |
+
+    output //3 的平方：// 3 ** 2 |
+    output //“小”在名字里吗：// has(名字表, //小明//) |
+    output //文字切分：// split(//语文,数学,英语//, //,//) |
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PLUS",
+  "scopeName": "source.plus",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#main" },
+    { "include": "#declaration" },
+    { "include": "#type" },
+    { "include": "#control" },
+    { "include": "#io" },
+    { "include": "#restore" },
+    { "include": "#wordoperator" },
+    { "include": "#constant" },
+    { "include": "#number" },
+    { "include": "#operator" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.tilde.plus",
+      "match": "~.*$"
+    },
+    "string": {
+      "name": "string.quoted.double.slash.plus",
+      "begin": "//",
+      "end": "//",
+      "patterns": [
+        {
+          "name": "constant.character.escape.plus",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "main": {
+      "name": "entity.name.function.main.plus",
+      "match": "main\\.plus"
+    },
+    "declaration": {
+      "name": "keyword.control.declaration.plus",
+      "match": "\\b(get|hold|box|craft|safe|backup|give)\\b"
+    },
+    "type": {
+      "name": "storage.type.plus",
+      "match": "\\b(int|float|bool|double|decimal|boolean|whole)\\b"
+    },
+    "control": {
+      "name": "keyword.control.flow.plus",
+      "match": "\\b(when|other|loop|times|in|stop|skip|crash|attempt|rescue)\\b"
+    },
+    "io": {
+      "name": "support.function.io.plus",
+      "match": "\\b(output|input)\\b"
+    },
+    "restore": {
+      "name": "keyword.control.restore.plus",
+      "match": "\\b(recover|trail|all)\\b"
+    },
+    "wordoperator": {
+      "name": "keyword.operator.word.plus",
+      "match": "\\b(and|or|not)\\b"
+    },
+    "constant": {
+      "name": "constant.language.plus",
+      "match": "\\b(true|false|none)\\b|真|假|空"
+    },
+    "number": {
+      "name": "constant.numeric.plus",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    "operator": {
+      "name": "keyword.operator.plus",
+      "match": "<-|==|!=|<=|>=|\\*\\*|[+\\-*/%<>]"
+    },
+    "punctuation": {
+      "name": "punctuation.plus",
+      "match": "[(){}\\[\\],:|]"
+    }
+  }
+}
+

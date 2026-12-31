@@ -1,0 +1,88 @@
+{
+  "name": "plus-language",
+  "displayName": "PLUS 语言",
+  "description": "PLUS 编程语言：语法高亮、代码片段、一键运行、语法检查",
+  "version": "2.2.0",
+  "publisher": "qiqidog",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["plus", "language", "programming language", "syntax highlighting", "recoverable"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiqidog/plus-lang.git"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:plus",
+    "onCommand:plus.run",
+    "onCommand:plus.check"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "plus",
+        "aliases": [
+          "PLUS",
+          "plus"
+        ],
+        "extensions": [
+          ".plus"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "plus",
+        "scopeName": "source.plus",
+        "path": "./syntaxes/plus.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "plus",
+        "path": "./snippets/plus.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "plus.run",
+        "title": "PLUS: 运行当前文件"
+      },
+      {
+        "command": "plus.check",
+        "title": "PLUS: 检查语法"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "plus.run",
+        "key": "ctrl+f5",
+        "when": "editorLangId == plus"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "PLUS",
+      "properties": {
+        "plus.pythonPath": {
+          "type": "string",
+          "default": "py",
+          "description": "Python 命令。Windows 上一般写 py，其他系统写 python3。"
+        },
+        "plus.interpreter": {
+          "type": "string",
+          "default": "",
+          "description": "plus_run.py 的完整路径。留空则自动去找（先找用户目录下的 plus\\plus_run.py，再找工作区里的 plus_run.py）。"
+        }
+      }
+    }
+  }
+}
+

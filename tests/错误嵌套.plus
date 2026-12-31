@@ -1,0 +1,14 @@
+craft 内层(x) {
+    give 10 / (x - 3) |
+}
+craft 外层(x) {
+    give 内层(x) + 1 |
+}
+main.plus {
+    attempt {
+        output 外层(3) |
+    } rescue 错误 {
+        output //接住了：// 错误 |
+    }
+    output //继续跑// |
+}

@@ -1,0 +1,37 @@
+~ 02 判断和循环：when / other when / loop / times / stop / skip
+
+craft 等级(分数) {
+    when (分数 >= 90) {
+        give //优秀// |
+    } other when (分数 >= 80) {
+        give //良好// |
+    } other when (分数 >= 60) {
+        give //及格// |
+    } other {
+        give //加油// |
+    }
+}
+
+main.plus {
+    output //请输入分数：// |
+    input(分数) |
+    output //等级：// 等级(分数) |
+
+    ~ 固定次数循环
+    loop 3 times {
+        output //这句会重复 3 次// |
+    }
+
+    ~ 条件循环 + skip + stop
+    box i <- 0 |
+    loop (i < 10) {
+        i <- i + 1 |
+        when (i % 2 == 0) {
+            skip |
+        }
+        when (i > 7) {
+            stop |
+        }
+        output //奇数：// i |
+    }
+}

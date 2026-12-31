@@ -1,0 +1,11 @@
+~ 01 你好：最基础的输入输出
+~ 运行：py plus_run.py 01_你好.plus
+get text |
+
+main.plus {
+    output //请输入你的名字：// |
+    input(名字) |
+    output //你好，// 名字 //！// |
+    output //你的名字有 // length(名字) // 个字。// |
+    output //大写的名字：// upper(名字) |
+}

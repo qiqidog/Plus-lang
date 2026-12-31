@@ -1,0 +1,12 @@
+craft 累加(到) {
+    box 和 <- 0 |
+    box i <- 0 |
+    loop (i < 到) {
+        i <- i + 1 |
+        和 <- 和 + i |
+    }
+    give 和 |
+}
+main.plus {
+    output 累加(3000) |
+}

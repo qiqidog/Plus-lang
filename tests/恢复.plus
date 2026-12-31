@@ -1,0 +1,50 @@
+~ 可恢复变量 / 可恢复数组 / 可恢复函数 全部测试
+backup 5 |
+
+hold 钱 <- 100 |
+
+safe craft 买东西(价格) {
+    钱 <- 钱 - 价格 |
+    give 钱 |
+}
+
+main.plus {
+    output //一开始钱是：// 钱 |
+
+    钱 <- 90 |
+    钱 <- 80 |
+    output //改两次以后：// 钱 |
+
+    recover 钱 |
+    output //recover 钱 一步：// 钱 |
+
+    recover 钱 |
+    output //再退一步：// 钱 |
+
+    trail 钱 |
+
+    box 购物车 <- <//苹果//, //香蕉//> |
+    push(购物车, //牛奶//) |
+    购物车[0] <- //大苹果// |
+    output //买东西以后：// 购物车 |
+    recover 购物车 |
+    output //recover 购物车：// 购物车 |
+    recover 购物车 |
+    output //再退一步：// 购物车 |
+
+    box 结果 <- 买东西(30) |
+    output //买了 30 元，剩：// 钱 |
+    recover 买东西 |
+    output //recover 买东西（撤销整个函数）：// 钱 |
+
+    recover all |
+    output //recover all（全程序退一步）：// 钱 |
+
+    attempt {
+        crash //故意出错// |
+    } rescue 错误 {
+        output //接住错误：// 错误 |
+    }
+
+    output //程序正常结束// |
+}

@@ -1,0 +1,63 @@
+~ 10 three types: int / float / bool
+~ the type word goes right after hold / box
+get math |
+
+hold int 最高分 <- 100 |
+hold float 及格线 <- 0.6 |
+hold bool 已通关 <- false |
+
+craft 平均分(总分, 人数) {
+    box float 结果 <- 总分 / 人数 |
+    give 结果 |
+}
+
+main.plus {
+    box int 血瓶 <- 3 |
+    box float 速度 <- 12.5 |
+    box bool 有钥匙 <- true |
+
+    output //types: // type(血瓶) type(速度) type(有钥匙) |
+
+    血瓶 <- 血瓶 + 2 |
+    速度 <- 速度 * 1.5 |
+    有钥匙 <- false |
+    output //after change: hp// 血瓶 //speed// 速度 //key// 有钥匙 |
+
+    ~ 3.0 becomes 3 inside an int; 4 becomes 4.0 inside a float
+    血瓶 <- 3.0 |
+    速度 <- 4 |
+    output //auto cast: hp// 血瓶 type(血瓶) //speed// 速度 type(速度) |
+
+    output //average// 平均分(175, 2) type(平均分(175, 2)) |
+    output //pass line x100// 及格线 * 100 |
+
+    ~ global variables are typed too, and functions may change them
+    已通关 <- true |
+    最高分 <- 120 |
+    output //cleared?// 已通关 //best// 最高分 |
+
+    ~ recover works together with types
+    血瓶 <- 10 |
+    血瓶 <- 20 |
+    recover 血瓶 |
+    output //after one step back, hp// 血瓶 type(血瓶) |
+
+    ~ three mistakes, caught by attempt, the program keeps running
+    attempt {
+        血瓶 <- 2.5 |
+    } rescue 错误 {
+        output //1) // 错误 |
+    }
+    attempt {
+        血瓶 <- true |
+    } rescue 错误 {
+        output //2) // 错误 |
+    }
+    attempt {
+        box bool 通过 <- 1 |
+    } rescue 错误 {
+        output //3) // 错误 |
+    }
+
+    output //===== done =====// |
+}

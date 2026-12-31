@@ -1,0 +1,82 @@
+~ 其他能力大杂烩
+backup 3 |
+get math |
+get random |
+get text |
+get file |
+get time |
+get system |
+
+hold 名字 <- //PLUS// |
+
+craft 阶乘(n) {
+    when (n <= 1) {
+        give 1 |
+    }
+    give n * 阶乘(n - 1) |
+}
+
+craft 累加(到) {
+    box 和 <- 0 |
+    box i <- 1 |
+    loop (i <= 到) {
+        和 <- 和 + i |
+        i <- i + 1 |
+    }
+    give 和 |
+}
+
+main.plus {
+    output //阶乘 10 = // 阶乘(10) |
+    output //1 加到 500 = // 累加(500) |
+    output //平方根 2 = // round(sqrt(2), 3) |
+    output //随机数：// randint(1, 6) // 点// |
+
+    box 名单 <- <//小明//, //小红//, //小刚//> |
+    sort(名单) |
+    output //排好序：// 名单 |
+    output //有没有小明：// has(名单, //小明//) |
+    output //小明在名单里吗：// //小明// in 名单 |
+    output //三个人拼起来：// join(名单, //、//) |
+
+    box 分数 <- <//小明//: 95, //小红//: 88> |
+    output //字典的键：// keys(分数) |
+    output //小红的分数：// 分数[//小红//] |
+    output //有多少人：// length(分数) |
+
+    output //文字长度：// length(名字) |
+    output //全大写：// upper(名字) |
+    output //替换：// replace(名字, //US//, //+//) |
+    output //取前两个：// substr(名字, 0, 2) |
+
+    ~ 文件读写
+    write(//测试用的临时文件.txt//, //你好，我是 PLUS 写进来的。//) |
+    output //文件存在吗：// exists(//测试用的临时文件.txt//) |
+    output //读出来：// read(//测试用的临时文件.txt//) |
+    output //现在时间：// now() |
+
+    ~ backup 3：最多只能退 3 步
+    box 计数 <- 0 |
+    计数 <- 1 |
+    计数 <- 2 |
+    计数 <- 3 |
+    计数 <- 4 |
+    output //计数现在是：// 计数 |
+    recover 计数 all |
+    output //全部退回后：// 计数 |
+
+    ~ 循环里的 stop 和 skip
+    box i <- 0 |
+    loop (i < 10) {
+        i <- i + 1 |
+        when (i % 2 == 0) {
+            skip |
+        }
+        when (i > 7) {
+            stop |
+        }
+        output //奇数：// i |
+    }
+
+    output //命令行参数：// args() |
+}

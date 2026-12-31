@@ -1,0 +1,37 @@
+~ 04 可恢复变量：改坏了可以退回去（默认 5 步）
+~ 关键指令：recover 名字 |  recover 名字 3 |  recover 名字 all |  trail 名字 |
+
+backup 5 |
+
+hold 生命值 <- 100 |
+hold 金币 <- 50 |
+
+main.plus {
+    output //一开始：生命 // 生命值 //，金币 // 金币 |
+
+    ~ 假设被怪物打了几下
+    生命值 <- 90 |
+    生命值 <- 80 |
+    生命值 <- 70 |
+    生命值 <- 60 |
+    生命值 <- 50 |
+    金币 <- 20 |
+    output //打完之后：生命 // 生命值 //，金币 // 金币 |
+    trail 生命值 |
+
+    ~ 后悔药：退回一步（50 → 60）
+    recover 生命值 |
+    output //recover 生命值：// 生命值 |
+
+    ~ 一次退三步（60 → 90，中间经过 80、70）
+    recover 生命值 3 |
+    output //recover 生命值 3：// 生命值 |
+
+    ~ 金币也退一步（20 → 50）
+    recover 金币 |
+    output //recover 金币：// 金币 |
+
+    ~ 全部退回最初（90 → 100）
+    recover 生命值 all |
+    output //recover 生命值 all：// 生命值 |
+}

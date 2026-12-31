@@ -1,0 +1,26 @@
+~ 05 可恢复数组：push / set / 下标赋值 全部能退回去
+
+main.plus {
+    box 背包 <- <//木剑//, //面包//> |
+    output //出发：// 背包 |
+
+    push(背包, //火把//) |
+    output //捡到火把：// 背包 |
+
+    push(背包, //宝石//) |
+    output //捡到宝石：// 背包 |
+
+    背包[0] <- //铁剑// |
+    output //把木剑换成铁剑：// 背包 |
+
+    recover 背包 |
+    output //recover 一次：// 背包 |
+
+    recover 背包 |
+    output //recover 两次：// 背包 |
+
+    recover 背包 all |
+    output //recover all：// 背包 |
+
+    trail 背包 |
+}
