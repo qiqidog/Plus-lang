@@ -1,4 +1,4 @@
-# PLUS
+#  PLUS
 
 > A programming language designed from scratch: every statement ends with `|`, text is wrapped in `//…//`, and a variable you broke can be rolled back.
 
