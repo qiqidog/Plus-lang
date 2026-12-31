@@ -4,22 +4,8 @@
 
 ---
 
-## 方式一：从 VS Code 插件市场装（推荐）
 
-1. 打开 VS Code，按 `Ctrl + Shift + X` 打开扩展面板
-2. 搜索框输入 **PLUS 语言**
-3. 找到作者是 `qiqidog` 的那个，点 **Install**
-4. 装完按 `Ctrl + Shift + P`，输入 `Reload Window` 回车，让扩展生效
-
-也可以直接打开市场页面点绿色按钮：
-
-https://marketplace.visualstudio.com/items?itemName=qiqidog.plus-language
-
-> 如果搜不到，说明还没发布上去，先用方式二。
-
----
-
-## 方式二：从 VSIX 文件装（离线也能用）
+## 从 VSIX 文件装（离线也能用）
 
 适合网络不好、或者想装某个特定版本。
 
