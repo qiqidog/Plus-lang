@@ -6,22 +6,8 @@ Published by **qiqi dog** (`qiqidog`).
 
 ---
 
-## Option 1: from the VS Code Marketplace (recommended)
 
-1. Open VS Code and press `Ctrl + Shift + X` to open the Extensions view
-2. Type **PLUS** in the search box
-3. Pick the one published by `qiqidog` and click **Install**
-4. Open the Command Palette with `Ctrl + Shift + P`, run `Developer: Reload Window` so the extension activates
-
-You can also open the listing directly and hit the green button:
-
-https://marketplace.visualstudio.com/items?itemName=qiqidog.plus-language
-
-> If the search returns nothing, the extension has not been published yet — use Option 2 instead.
-
----
-
-## Option 2: from a VSIX file (works offline)
+## from a VSIX file (works offline)
 
 Useful on a slow network, or when you want one specific version.
 
