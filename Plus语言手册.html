@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLUS 语言手册 · 你自己设计的第一门编程语言</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root{
+    --bg:#0a0d13; --panel:#121822; --panel2:#0e141c; --line:#222c3b;
+    --ink:#e7eef8; --muted:#94a4ba; --dim:#6b7d95;
+    --accent:#ffcf5c; --green:#7fe3a8; --blue:#7cb8ff; --pink:#ff9fb2;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 85% -10%, rgba(255,207,92,.09), transparent 60%),
+      radial-gradient(700px 400px at -10% 10%, rgba(124,184,255,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px 80px;}
+
+  /* ---------- 顶部 ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20; backdrop-filter:blur(12px);
+    background:rgba(10,13,19,.82); border-bottom:1px solid var(--line);
+  }
+  .topbar nav{
+    max-width:960px; margin:0 auto; padding:10px 20px; display:flex; gap:18px;
+    overflow-x:auto; white-space:nowrap; font-size:13px; color:var(--muted);
+    scrollbar-width:none;
+  }
+  .topbar nav::-webkit-scrollbar{display:none;}
+  .topbar a{color:var(--muted); text-decoration:none;}
+  .topbar a:hover{color:var(--accent);}
+  .topbar .brand{color:var(--accent); font-weight:900; letter-spacing:.14em;}
+
+  header.hero{padding:64px 0 40px; border-bottom:1px solid var(--line);}
+  .badge{
+    display:inline-block; font-size:12px; letter-spacing:.18em; color:var(--accent);
+    border:1px solid rgba(255,207,92,.4); border-radius:999px; padding:3px 12px;
+    background:rgba(255,207,92,.07);
+  }
+  h1{
+    font-size:clamp(42px,11vw,86px); line-height:1; margin:18px 0 14px;
+    font-weight:900; letter-spacing:.04em;
+  }
+  h1 .plus{color:var(--accent);}
+  .lede{font-size:17px; color:#c3cfdf; max-width:640px; margin:0;}
+  .lede b{color:var(--accent); font-weight:700;}
+
+  h2{
+    font-size:24px; margin:64px 0 6px; font-weight:900; letter-spacing:.01em;
+    display:flex; align-items:center; gap:12px;
+  }
+  h2 .num{
+    font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--bg);
+    background:var(--accent); width:26px; height:26px; border-radius:8px;
+    display:grid; place-items:center; font-weight:600; flex:none;
+  }
+  h3{font-size:17px; margin:28px 0 8px; color:#dbe6f4;}
+  p{margin:10px 0;}
+  .sub{color:var(--muted); font-size:14px; margin:0 0 18px;}
+  .muted{color:var(--muted);}
+  code.inl{
+    font-family:"JetBrains Mono",monospace; font-size:.88em; color:var(--accent);
+    background:rgba(255,207,92,.09); border:1px solid rgba(255,207,92,.18);
+    padding:1px 6px; border-radius:6px; white-space:nowrap;
+  }
+
+  /* ---------- 代码 ---------- */
+  pre.code{
+    margin:12px 0; padding:16px 18px; overflow-x:auto;
+    background:var(--panel2); border:1px solid var(--line); border-left:3px solid rgba(255,207,92,.55);
+    border-radius:12px;
+    font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;
+    font-size:13.5px; line-height:1.95; color:#cfdaea;
+    tab-size:4;
+  }
+  pre.code code{font-family:inherit;}
+  /* 高亮配色 */
+  .k{color:var(--accent); font-weight:600;}      /* 关键字 */
+  .s{color:var(--green);}                        /* 文字 //…// */
+  .n{color:var(--blue);}                         /* 数字 */
+  .c{color:var(--dim); font-style:italic;}        /* 注释 */
+  .o{color:var(--pink);}                         /* 运算符 */
+  .b{color:#8fa3bb;}                             /* 括号、竖线 */
+
+  pre.term{
+    margin:12px 0; padding:14px 16px; overflow-x:auto;
+    background:#070a10; border:1px solid var(--line); border-radius:12px;
+    font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.8;
+    color:#a9bcd2;
+  }
+  pre.term .p{color:var(--accent);}
+  pre.term .err{color:#ff8f8f;}
+  .cap{font-size:12.5px; color:var(--dim); margin:6px 0 0; letter-spacing:.04em;}
+
+  /* ---------- 表格 ---------- */
+  .tablewrap{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:12px;}
+  table{border-collapse:collapse; width:100%; min-width:560px; font-size:14px;}
+  th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:#101722; color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.1em;}
+  tr:last-child td{border-bottom:none;}
+  td code,th code{font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--accent);}
+  td.old{color:#8b9bb0;}
+  td.new{color:var(--green);}
+
+  /* ---------- 结构图 ---------- */
+  .shape{
+    margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:14px;
+    background:linear-gradient(180deg,#0f1620,#0b1017);
+    font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:2.1;
+    overflow-x:auto;
+  }
+  .shape .tag{color:var(--accent);}
+  .shape .anno{color:var(--dim); font-size:12.5px;}
+  .shape .bar{color:#3d4b60;}
+
+  /* ---------- 卡片 ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:14px; margin:18px 0;}
+  .card{
+    padding:16px 16px 14px; border:1px solid var(--line); border-radius:14px;
+    background:var(--panel);
+  }
+  .card h4{margin:0 0 10px; font-size:14px; color:#cbd7e6; font-weight:700;}
+  .card pre{
+    margin:0 0 10px; padding:10px 12px; background:#080c12; border-radius:9px;
+    border:1px solid #1b2432; overflow-x:auto;
+    font-family:"JetBrains Mono",monospace; font-size:12.8px; line-height:1.8; color:#cfdaea;
+  }
+  .card p{margin:0; font-size:13px; color:var(--muted); line-height:1.7;}
+
+  ul.steps{margin:12px 0 0; padding-left:0; list-style:none;}
+  ul.steps li{
+    position:relative; padding-left:26px; margin:7px 0; font-size:14.5px; color:#c8d4e4;
+  }
+  ul.steps li::before{
+    content:"›"; position:absolute; left:8px; top:-1px; color:var(--accent); font-weight:700;
+  }
+  ul.steps li b{color:#eef4fc;}
+  ul.plain{margin:10px 0; padding-left:20px; color:#c8d4e4; font-size:15px;}
+  ul.plain li{margin:6px 0;}
+  ul.plain li b{color:var(--accent); font-weight:700;}
+
+  .example{
+    margin:26px 0; padding:20px; border:1px solid var(--line); border-radius:16px;
+    background:linear-gradient(180deg,#101823,#0c121a);
+  }
+  .example h3{margin-top:0; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .example h3 .file{
+    font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--dim);
+    border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-weight:400;
+  }
+  .note{
+    margin:14px 0; padding:12px 14px; border-radius:10px; font-size:14px;
+    background:rgba(124,184,255,.06); border:1px solid rgba(124,184,255,.18); color:#c9d9ec;
+  }
+  .note b{color:var(--blue);}
+
+  .rule{
+    margin:14px 0; padding:14px 16px; border-radius:12px; font-size:14.5px;
+    background:rgba(255,207,92,.05); border:1px dashed rgba(255,207,92,.35); color:#e3eaf4;
+  }
+  .rule b{color:var(--accent);}
+
+  footer{
+    margin-top:70px; padding-top:26px; border-top:1px solid var(--line);
+    color:var(--dim); font-size:13px;
+  }
+  .kbd{
+    font-family:"JetBrains Mono",monospace; font-size:12.5px; color:#cfe0f2;
+    background:#151d29; border:1px solid var(--line); border-bottom-width:2px;
+    border-radius:6px; padding:1px 7px;
+  }
+  @media(max-width:560px){
+    body{font-size:15px;}
+    .example{padding:16px 14px;}
+    pre.code{font-size:12.5px; padding:13px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <nav>
+    <span class="brand">PLUS</span>
+    <a href="#rules">你的规矩</a>
+    <a href="#compare">和主流对比</a>
+    <a href="#shape">文件结构</a>
+    <a href="#cheat">语法速查</a>
+    <a href="#examples">五个例子</a>
+    <a href="#errors">报错字典</a>
+    <a href="#run">跑起来</a>
+    <a href="#challenge">挑战</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">版本 1.0 · 规则由你定</span>
+  <h1>PLUS<span class="plus">+</span></h1>
+  <p class="lede">
+    一门<b>照着你的规矩长出来</b>的编程语言。头文件用 <code class="inl">get</code>，
+    输入用 <code class="inl">input(变量)</code>，输出用 <code class="inl">output</code>，
+    文字用 <code class="inl">//包起来//</code>，所有定义都必须排在 <code class="inl">main.plus</code> 前面 ——
+    而且它<b>真的能跑</b>（配套解释器已经写好并测试过）。
+  </p>
+</header>
+
+<!-- ============ 1 ============ -->
+<h2 id="rules"><span class="num">1</span>你定的规矩，一句都没改</h2>
+<p class="sub">每一条要求都落到了具体语法上，下面这张表就是"你的话 → 语言的规定"。</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>你提的要求</th><th>Plus 里的规定</th><th>长这样</th></tr></thead>
+  <tbody>
+    <tr><td>导头文件用 <b>get</b></td><td>文件第一行用 <code>get 名字 |</code> 领工具</td><td class="new"><code>get math |</code></td></tr>
+    <tr><td>输入用 <b>input</b>，括号里放变量</td><td><code>input(变量名) |</code>，读进来就是数字（能转的话）</td><td class="new"><code>input(年龄) |</code></td></tr>
+    <tr><td>输出用 <b>output</b> 加变量</td><td><code>output 变量 |</code></td><td class="new"><code>output 总分 |</code></td></tr>
+    <tr><td>输出文字，用两个斜杠框起来</td><td><code>output //文字// |</code>，不用引号</td><td class="new"><code>output //你好// |</code></td></tr>
+    <tr><td>变量、函数定义全在 main.plus 之前</td><td>文件上半截是"定义区"，只许放 <code>get</code> / <code>hold</code> / <code>craft</code></td><td class="new">写法见第 3 节</td></tr>
+    <tr><td>可以写很多函数，但只有一个 main.plus</td><td><code>craft</code> 想写几个写几个；<code>main.plus</code> 只能一个，且必须是文件最后一块</td><td class="new"><code>main.plus { … }</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="rule">
+  <b>新增的一条小规矩：</b>既然变量定义都得放在 <code class="inl">main.plus</code> 前面，
+  那 <code class="inl">main.plus</code> 里面的临时变量怎么办？于是 Plus 把它们分开叫：
+  <b>hold</b> = 全局变量（只能在定义区用），<b>box</b> = 临时小盒子（只能在花括号里面用）。
+  这样你那条"定义必须在前面"的规矩，就不会被自己破坏。
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="compare"><span class="num">2</span>和主流语言比，哪儿都不一样</h2>
+<p class="sub">同样是打印一句"你好"，Python、C++、Plus 三种写法并排放。</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>干的事</th><th>主流语言（Python / C++）</th><th>PLUS</th></tr></thead>
+  <tbody>
+    <tr><td>导入工具</td><td class="old"><code>import math</code> / <code>#include</code></td><td class="new"><code>get math |</code></td></tr>
+    <tr><td>定义变量</td><td class="old"><code>x = 1</code> / <code>int x = 1;</code></td><td class="new"><code>hold x &lt;- 1 |</code></td></tr>
+    <tr><td>改一个值</td><td class="old"><code>x = 2</code></td><td class="new"><code>x &lt;- 2 |</code></td></tr>
+    <tr><td>打一行字</td><td class="old"><code>print("你好")</code></td><td class="new"><code>output //你好// |</code></td></tr>
+    <tr><td>读一个数</td><td class="old"><code>x = input()</code> / <code>cin &gt;&gt; x;</code></td><td class="new"><code>input(x) |</code></td></tr>
+    <tr><td>一句结束</td><td class="old"><code>;</code> 或换行</td><td class="new"><code>|</code> 竖线收尾</td></tr>
+    <tr><td>条件判断</td><td class="old"><code>if / else</code></td><td class="new"><code>when / other</code></td></tr>
+    <tr><td>循环</td><td class="old"><code>while</code> / <code>for</code></td><td class="new"><code>loop (条件)</code> / <code>loop 5 times</code></td></tr>
+    <tr><td>定义函数</td><td class="old"><code>def</code> / <code>int f(){}</code></td><td class="new"><code>craft f(参数) { … }</code></td></tr>
+    <tr><td>返回值</td><td class="old"><code>return</code></td><td class="new"><code>give 值 |</code></td></tr>
+    <tr><td>程序入口</td><td class="old">隐式执行 / <code>main()</code></td><td class="new"><code>main.plus { … }</code>，唯一且最后</td></tr>
+    <tr><td>注释</td><td class="old"><code>//</code>、<code>#</code></td><td class="new"><code>~ 一句话</code></td></tr>
+    <tr><td>字符串</td><td class="old"><code>"你好"</code></td><td class="new"><code>//你好//</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+  <b>为什么要用竖线 | 收尾？</b>因为这是 Plus 最显眼的标志：每条指令后面像门闩一样"咔"一下扣上。
+  编译器看到 <code class="inl">|</code> 就知道"这条指令说完了"，所以你一行里写两条指令也不会乱。
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="shape"><span class="num">3</span>每个 .plus 文件都长这样</h2>
+<p class="sub">四层结构，从上到下，顺序不能换。</p>
+
+<div class="shape">
+<span class="tag">get</span> math <span class="bar">|</span>              <span class="anno">← ① 领工具（可以有好几行）</span><br>
+<span class="tag">hold</span> 圆周率 &lt;- 3.14159 <span class="bar">|</span>   <span class="anno">← ② 全局变量（只能写在这儿）</span><br>
+<span class="tag">craft</span> 圆面积(r) {            <span class="anno">← ③ 函数（想写几个写几个）</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">give</span> 圆周率 * r * r <span class="bar">|</span><br>
+}<br>
+<span class="tag">main.plus</span> {                 <span class="anno">← ④ 唯一入口，必须是最后一个块</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">output</span> //你好// <span class="bar">|</span><br>
+}
+</div>
+
+<ul class="plain">
+  <li><b>定义区</b>（① ② ③）只认三个开头：<code class="inl">get</code>、<code class="inl">hold</code>、<code class="inl">craft</code>。写别的会直接报错。</li>
+  <li><b>main.plus</b> 只能出现一次，而且后面不允许再有任何东西 —— 它是整份文件的终点。</li>
+  <li>函数里也可以再定义 <b>box</b> 临时变量、也可以调用前面已经写好的别的函数，甚至调用自己（递归）。</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="cheat"><span class="num">4</span>语法速查卡</h2>
+<p class="sub">写程序时对着抄就行。</p>
+
+<div class="grid">
+  <div class="card">
+    <h4>① 领工具</h4>
+    <pre>get math |
+get random |
+get text |</pre>
+    <p>math：开方 sqrt、四舍五入 round、pi<br>random：randint(1,100)<br>text：length、upper、tonumber</p>
+  </div>
+  <div class="card">
+    <h4>② 定义变量</h4>
+    <pre>hold 名字 &lt;- 值 |
+box 名字 &lt;- 值 |</pre>
+    <p>hold 只能写在 main.plus 之前；<br>box 只能写在花括号里面。</p>
+  </div>
+  <div class="card">
+    <h4>③ 改值</h4>
+    <pre>分数 &lt;- 分数 + 1 |</pre>
+    <p>箭头永远指向"被改变的那个变量"，<br>意思是"把这个值交给它"。</p>
+  </div>
+  <div class="card">
+    <h4>④ 输出</h4>
+    <pre>output //你好// |
+output 总分 |
+output //共// 人数 //人// |</pre>
+    <p>一行里可以拼好几段，<br>文字和变量混着写。</p>
+  </div>
+  <div class="card">
+    <h4>⑤ 输入</h4>
+    <pre>output //请输入年龄：// |
+input(年龄) |</pre>
+    <p>读进来是数字就用数字，<br>读进来不像数字就当成文字。</p>
+  </div>
+  <div class="card">
+    <h4>⑥ 判断</h4>
+    <pre>when (分数 &gt;= 60) {
+    output //及格// |
+} other {
+    output //要加油// |
+}</pre>
+    <p>多档判断就用 <code>other when</code> 接着写。</p>
+  </div>
+  <div class="card">
+    <h4>⑦ 循环</h4>
+    <pre>loop (i &lt;= 100) { … }
+loop 5 times { … }</pre>
+    <p>第一种是"只要条件成立就一直转"，<br>第二种是"固定转几次"。</p>
+  </div>
+  <div class="card">
+    <h4>⑧ 提前收工</h4>
+    <pre>stop |
+skip |</pre>
+    <p>stop 跳出整个循环；<br>skip 跳过这一圈，直接下一圈。</p>
+  </div>
+  <div class="card">
+    <h4>⑨ 定义函数</h4>
+    <pre>craft 面积(长, 宽) {
+    give 长 * 宽 |
+}</pre>
+    <p>craft 造技能，give 交答案；<br>不写 give 就是没有返回值。</p>
+  </div>
+  <div class="card">
+    <h4>⑩ 注释</h4>
+    <pre>~ 这行是给人看的</pre>
+    <p>波浪线以后的内容，<br>机器全部当没看见。</p>
+  </div>
+  <div class="card">
+    <h4>⑪ 运算符</h4>
+    <pre>+  -  *  /  %
+== != &lt; &gt; &lt;= &gt;=
+and  or  not</pre>
+    <p>% 是取余数；<br>文字也能用 + 拼起来。</p>
+  </div>
+  <div class="card">
+    <h4>⑫ 真假规则</h4>
+    <pre>0 → 假  非 0 → 真
+空文字 → 假</pre>
+    <p>when 和 loop 的括号里，<br>放一个能判断真假的东西。</p>
+  </div>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="examples"><span class="num">5</span>五个完整程序，逐行讲</h2>
+<p class="sub">每个程序都实际跑过，下面贴的是真实输出。</p>
+
+<!-- 例子1 -->
+<article class="example">
+  <h3>程序一：打招呼 <span class="file">你好.plus</span></h3>
+  <pre class="code"><code>get text |
+
+main.plus {
+    output //请输入你的名字：// |
+    input(名字) |
+    output //你好，// 名字 //！欢迎来到 Plus 语言。// |
+    output //你的名字有 // length(名字) // 个字母或汉字。// |
+}</code></pre>
+  <ul class="steps">
+    <li><b>get text |</b> —— 领 text 工具包，因为下面要用 length 数名字的长度。不领就用不了。</li>
+    <li><b>main.plus {</b> —— 程序的大门。只有它里面的指令会真正执行。</li>
+    <li><b>output //请输入你的名字：// |</b> —— 两个斜杠中间的话，原样打出来。竖线 | 表示这句说完了。</li>
+    <li><b>input(名字) |</b> —— 停下来，等你敲一行字，把它塞进叫"名字"的变量里。变量名可以直接用中文。</li>
+    <li><b>output //你好，// 名字 //！…// |</b> —— 一行里拼了三段：文字 + 变量 + 文字，连着打出去。</li>
+    <li><b>length(名字)</b> —— 数一数这个变量有几个字，结果直接嵌在句子中间。</li>
+  </ul>
+  <pre class="term"><span class="p">$</span> python3 plus_run.py 你好.plus
+请输入你的名字：
+<span class="p">小明</span>
+你好，小明！欢迎来到 Plus 语言。
+你的名字有 2 个字母或汉字。</pre>
+</article>
+
+<!-- 例子2 -->
+<article class="example">
+  <h3>程序二：算圆的面积和周长 <span class="file">圆面积.plus</span></h3>
+  <pre class="code"><code>get math |
+
+hold 圆周率 &lt;- 3.14159 |
+
+craft 圆面积(r) {
+    give 圆周率 * r * r |
+}
+
+craft 周长(r) {
+    give 2 * 圆周率 * r |
+}
+
+main.plus {
+    output //请输入圆的半径：// |
+    input(半径) |
+    output //面积：// round(圆面积(半径)) |
+    output //周长：// round(周长(半径)) |
+}</code></pre>
+  <ul class="steps">
+    <li><b>get math |</b> —— 叫来数学工具包，后面要用 round 四舍五入。</li>
+    <li><b>hold 圆周率 &lt;- 3.14159 |</b> —— 全局变量：整个文件都能看见它，写在 main.plus 前面，符合你的规矩。</li>
+    <li><b>craft 圆面积(r) { … }</b> —— 造一个叫"圆面积"的技能，括号里的 r 是它接收的材料。</li>
+    <li><b>give 圆周率 * r * r |</b> —— 把答案交出去，这个答案会回到调用它的地方。</li>
+    <li><b>craft 周长(r)</b> —— 第二个技能。函数想造几个就造几个，只要不写在 main.plus 后面。</li>
+    <li><b>input(半径) |</b> —— 读一个数。敲 3，它就真的记成数字 3，可以直接拿去做乘法。</li>
+    <li><b>round(圆面积(半径))</b> —— 先算面积，再把结果四舍五入成整数。</li>
+  </ul>
+  <pre class="term"><span class="p">$</span> python3 plus_run.py 圆面积.plus
+请输入圆的半径：
+<span class="p">3</span>
+面积：28
+周长：19</pre>
+</article>
+
+<!-- 例子3 -->
+<article class="example">
+  <h3>程序三：1 加到 100 <span class="file">求和.plus</span></h3>
+  <pre class="code"><code>~ 函数 + 循环：算 1 加到 n
+
+craft 求和(n) {
+    box 总和 &lt;- 0 |
+    box i &lt;- 1 |
+    loop (i &lt;= n) {
+        总和 &lt;- 总和 + i |
+        i &lt;- i + 1 |
+    }
+    give 总和 |
+}
+
+main.plus {
+    output //1 加到 100 等于 // 求和(100) |
+    output //1 加到 1000 等于 // 求和(1000) |
+}</code></pre>
+  <ul class="steps">
+    <li><b>~ 函数 + 循环…</b> —— 波浪线是注释，写给自己看的，机器不管。</li>
+    <li><b>box 总和 &lt;- 0 |</b> —— 在函数里造两个临时盒子：总和装答案，i 当计数器。box 只能用在花括号里。</li>
+    <li><b>loop (i &lt;= n) { … }</b> —— 只要 i 还没超过 n，就一直转圈。</li>
+    <li><b>总和 &lt;- 总和 + i |</b> —— 把 i 加进总和。注意这里是箭头赋值，改的是已经存在的盒子，不是新造一个。</li>
+    <li><b>i &lt;- i + 1 |</b> —— 计数器加一。忘了这句就会永远转下去（死循环）。</li>
+    <li><b>give 总和 |</b> —— 循环结束后，把总和交回去。</li>
+    <li><b>main.plus</b> 里两次调用同一个函数，只是喂的 n 不同，所以两种答案。</li>
+  </ul>
+  <pre class="term"><span class="p">$</span> python3 plus_run.py 求和.plus
+1 加到 100 等于 5050
+1 加到 1000 等于 500500</pre>
+</article>
+
+<!-- 例子4 -->
+<article class="example">
+  <h3>程序四：成绩等级 <span class="file">成绩等级.plus</span></h3>
+  <pre class="code"><code>craft 等级(分数) {
+    when (分数 &gt;= 90) {
+        give //优秀// |
+    } other when (分数 &gt;= 80) {
+        give //良好// |
+    } other when (分数 &gt;= 60) {
+        give //及格// |
+    } other {
+        give //要加油// |
+    }
+}
+
+main.plus {
+    output //请输入分数：// |
+    input(分数) |
+    output //分数 // 分数 // 的等级是：// 等级(分数) |
+}</code></pre>
+  <ul class="steps">
+    <li><b>when (条件) { }</b> —— 条件成立才执行花括号里的内容。注意花括号后面不用再加竖线。</li>
+    <li><b>other when (…)</b> —— 上一档不成立时，接着试下一档，可以一路接下去。</li>
+    <li><b>give //优秀// |</b> —— 这个函数的答案是一段文字。文字就用两个斜杠包着。</li>
+    <li><b>最后的 other { }</b> —— 兜底：前面全都不成立就走这里，保证一定有答案。</li>
+    <li><b>main.plus</b> 里把变量和函数的结果拼成一句话打出来。</li>
+  </ul>
+  <pre class="term"><span class="p">$</span> python3 plus_run.py 成绩等级.plus
+请输入分数：
+<span class="p">75</span>
+分数 75 的等级是：及格
+<span class="p">$</span> python3 plus_run.py 成绩等级.plus
+请输入分数：
+<span class="p">95</span>
+分数 95 的等级是：优秀</pre>
+</article>
+
+<!-- 例子5 -->
+<article class="example">
+  <h3>程序五：猜数字小游戏 <span class="file">猜数字.plus</span></h3>
+  <pre class="code"><code>get random |
+
+craft 判断(猜测, 答案) {
+    when (猜测 == 答案) {
+        output //猜对了！// |
+        give 1 |
+    }
+    when (猜测 &lt; 答案) {
+        output //小了，再大一点。// |
+    } other {
+        output //大了，再小一点。// |
+    }
+    give 0 |
+}
+
+main.plus {
+    box 答案 &lt;- randint(1, 100) |
+    box 猜对 &lt;- 0 |
+    box 次数 &lt;- 0 |
+    loop (猜对 == 0) {
+        output //猜一个 1 到 100 的数：// |
+        input(猜测) |
+        次数 &lt;- 次数 + 1 |
+        猜对 &lt;- 判断(猜测, 答案) |
+    }
+    output //你一共猜了 // 次数 // 次。// |
+}</code></pre>
+  <ul class="steps">
+    <li><b>get random |</b> —— 领随机数工具，才能让电脑偷偷想一个数。</li>
+    <li><b>craft 判断(猜测, 答案)</b> —— 两个参数：你猜的、正确答案。函数用 give 1 表示"猜对了"，give 0 表示"还没对"。</li>
+    <li><b>box 答案 &lt;- randint(1, 100) |</b> —— 让电脑在 1 到 100 之间随便挑一个，藏进盒子。</li>
+    <li><b>loop (猜对 == 0)</b> —— 只要还没猜对，就一直问下去。</li>
+    <li><b>次数 &lt;- 次数 + 1 |</b> —— 每猜一次记一笔。这里不能用 box，否则每圈都会重新造一个新盒子，数字永远回到 0。</li>
+    <li><b>猜对 &lt;- 判断(猜测, 答案) |</b> —— 让函数去判断，把答案（1 或 0）装回盒子，循环条件就会跟着变。</li>
+    <li>循环出来后，报一下总共猜了几次。</li>
+  </ul>
+  <pre class="term"><span class="p">$</span> python3 plus_run.py 猜数字.plus
+猜一个 1 到 100 的数：
+<span class="p">50</span>
+小了，再大一点。
+猜一个 1 到 100 的数：
+<span class="p">75</span>
+大了，再小一点。
+猜一个 1 到 100 的数：
+<span class="p">62</span>
+猜对了！
+你一共猜了 3 次。</pre>
+</article>
+
+<!-- ============ 6 ============ -->
+<h2 id="errors"><span class="num">6</span>报错字典</h2>
+<p class="sub">Plus 的报错全部是中文，而且会告诉你第几行。下面是真实会遇到的几种。</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>屏幕上出现</th><th>真正的原因</th><th>怎么改</th></tr></thead>
+  <tbody>
+    <tr><td><code>变量 x 还没有定义过</code></td><td>用了没造过的变量，或者忘了 <code>get</code> 头文件</td><td>定义区加 <code>hold</code>，块里加 <code>box</code>，或补上 <code>get</code></td></tr>
+    <tr><td><code>没有叫做 length 的函数</code></td><td>工具包没领</td><td>文件顶上加 <code>get text |</code></td></tr>
+    <tr><td><code>main.plus 只能有一个</code></td><td>写了两个主函数</td><td>合并成一个</td></tr>
+    <tr><td><code>main.plus 必须写在文件最后</code></td><td>主函数后面还有内容</td><td>把 main.plus 挪到最后</td></tr>
+    <tr><td><code>缺少 main.plus 主函数</code></td><td>整份文件没有入口</td><td>末尾补上 <code>main.plus { … }</code></td></tr>
+    <tr><td><code>文件顶上只能写 get / hold / craft</code></td><td>把 output 之类的指令写在了定义区</td><td>搬进 main.plus 里</td></tr>
+    <tr><td><code>这个花括号没有配对</code></td><td>少写了一个 <code>}</code></td><td>检查每对 { }</td></tr>
+    <tr><td><code>output 这一行结尾少了 |</code></td><td>忘了门闩</td><td>行尾补 <code>|</code></td></tr>
+    <tr><td><code>这段文字缺少结尾的 //</code></td><td>文字只包了一边</td><td>两个斜杠要成对</td></tr>
+    <tr><td><code>函数 f 需要 2 个参数，你给了 1 个</code></td><td>调用时漏参数</td><td>个数对上</td></tr>
+    <tr><td><code>不能用 0 去除</code></td><td>除数是 0</td><td>先判断除数不为 0</td></tr>
+    <tr><td><code>input 想读入一个值，但已经没有输入了</code></td><td>要的数据比给的多了</td><td>多敲几行输入</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="run"><span class="num">7</span>怎么真的跑起来</h2>
+<p class="sub">配套的解释器 <code class="inl">plus_run.py</code> 用 Python 写的，任何一台装了 Python 3 的电脑都能跑。</p>
+
+<pre class="code"><code>~ 第 1 步：把程序存成 你好.plus（后缀一定是 .plus）
+~ 第 2 步：在同一个文件夹里打开命令行，敲：
+
+python3 plus_run.py 你好.plus</code></pre>
+
+<ul class="plain">
+  <li><b>Windows</b>：写成 <code class="inl">python plus_run.py 你好.plus</code>，并且窗口要用 <span class="kbd">chcp 65001</span> 切到 UTF-8，中文才不会变乱码。</li>
+  <li><b>需要你输入时</b>，光标会停下来等你，敲完按回车。</li>
+  <li>解释器本身也是可以改的 —— 想给 Plus 加新词（比如 <code class="inl">list</code> 列表），就改 <code class="inl">LIBS</code> 那一段。</li>
+</ul>
+
+<div class="note">
+  <b>它是"解释"着跑的：</b>先切词（词法），再把词拼成句子（语法），最后一句一句执行（求值）。
+  这三步正是所有真正的语言都要做的事，你等于亲手造了一个迷你版。
+</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="challenge"><span class="num">8</span>三道挑战题</h2>
+<p class="sub">用 Plus 写出来，写完直接跑，报错就查第 6 节的字典。</p>
+
+<div class="grid">
+  <div class="card">
+    <h4>① 温度换算</h4>
+    <p>输入摄氏度，输出华氏度。<br>公式：华氏 = 摄氏 × 9 ÷ 5 + 32。</p>
+  </div>
+  <div class="card">
+    <h4>② 打印乘法表</h4>
+    <p>用 <code>loop 9 times</code> 和 <code>loop (i &lt;= 9)</code> 套两层，打出 9×9 表。</p>
+  </div>
+  <div class="card">
+    <h4>③ 判断质数</h4>
+    <p>输入一个数，用函数和 <code>loop</code> 判断它是不是质数，是就 give <code>//是//</code>。</p>
+  </div>
+</div>
+
+<footer>
+  PLUS 1.0 · 语言规则由你定，手册和解释器由我实现。<br>
+  文件后缀 <code class="inl">.plus</code> ｜ 唯一入口 <code class="inl">main.plus</code> ｜ 指令收尾 <code class="inl">|</code>
+</footer>
+
+</div>
+
+<!-- 代码高亮：把文本变成彩色 -->
+<script>
+(function () {
+  var RE = /(\/\/[\s\S]*?\/\/)|(~[^\n]*)|\b(main\.plus|output|input|box|hold|craft|give|when|other|loop|times|stop|skip|get|and|or|not)\b|\b(\d+(?:\.\d+)?)\b|(&lt;-|==|!=|&lt;=|&gt;=|\||[+\-*%\/])|([(){},])/g;
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  var blocks = document.querySelectorAll("pre.code code");
+  for (var i = 0; i < blocks.length; i++) {
+    var el = blocks[i];
+    var text = el.textContent;
+    var out = esc(text).replace(RE, function (m, str, cmt, kw, num, op, br) {
+      if (str) return '<span class="s">' + str + "</span>";
+      if (cmt) return '<span class="c">' + cmt + "</span>";
+      if (kw) return '<span class="k">' + kw + "</span>";
+      if (num) return '<span class="n">' + num + "</span>";
+      if (op) return '<span class="o">' + op + "</span>";
+      if (br) return '<span class="b">' + br + "</span>";
+      return m;
+    });
+    el.innerHTML = out;
+  }
+})();
+</script>
+</body>
+</html>
